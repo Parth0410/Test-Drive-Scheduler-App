@@ -1,2 +1,4 @@
-// Same-origin when served by the backend. Set a full URL if the frontend is hosted separately.
-export const API_BASE_URL = '/api';
+// GitHub Pages serves only the frontend, so it calls the hosted API. Other hosts use the same-origin /api.
+const HOSTED_API_URL = 'https://test-drive-api.onrender.com/api';
+
+export const API_BASE_URL = location.hostname.endsWith('github.io') ? HOSTED_API_URL : '/api';
